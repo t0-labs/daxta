@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'fs';
 import { envNameFromUrl } from '../config';
 import { getSpecJsonPath } from './paths';
 
-const VIEWER_EXTENSION_KEYS = new Set(['x-viewer', 'x-docs', 'x-scenarios', 'x-tree-segments', 'x-workspace']);
+const VIEWER_EXTENSION_KEYS = new Set(['x-viewer', 'x-docs', 'x-scenarios', 'x-request', 'x-tree-segments', 'x-workspace']);
 const HTTP_METHODS = new Set(['get', 'post', 'put', 'patch', 'delete', 'options', 'head', 'trace']);
 
 export function stripViewerExtensions(value: unknown): unknown {

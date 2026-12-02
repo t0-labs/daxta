@@ -581,6 +581,99 @@ function scenarioDisplayName(hit: RecordedHit): string {
   return exampleLabel(hit);
 }
 
+function resolveBaseHeaderTemplate(headerName: string, rawValue?: string): string {
+  const config = getConfig();
+  const lower = headerName.toLowerCase();
+  const fromFn = config.headerVariable?.(lower) ?? config.headerVariable?.(headerName);
+  if (fromFn) return fromFn;
+  const map = config.headerVariables ?? {};
+  for (const [k, v] of Object.entries(map)) {
+    if (k.toLowerCase() === lower && v) return v;
+  }
+  const style = config.headerVarStyle ?? 'camel';
+  if (lower === 'authorization') {
+    const varName = style === 'upper-snake' ? 'AUTH_TOKEN' : 'authToken';
+    return !rawValue || /^bearer\s+/i.test(rawValue) ? `Bearer {{${varName}}}` : `{{${varName}}}`;
+  }
+  if (style === 'upper-snake') {
+    return `{{${lower.toUpperCase().replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '')}}}`;
+  }
+  const camel = lower.replace(/^x-/, '').replace(/-([a-z0-9])/g, (_m, c: string) => c.toUpperCase());
+  return `{{${camel}}}`;
+}
+
+function buildBaseRequest(
+  pathTemplate: string,
+  opHits: RecordedHit[],
+  parameters: Array<{ name: string; in: string }>,
+  security: Array<Record<string, unknown[]>> | undefined,
+  securitySchemes: Record<string, Record<string, string | undefined>>,
+) {
+  const headers: Record<string, string> = {};
+  const ignoredHeaders = new Set([
+    'host',
+    'content-length',
+    'content-type',
+    'accept',
+    'accept-encoding',
+    'accept-language',
+    'user-agent',
+    'connection',
+    'cache-control',
+    'pragma',
+    'origin',
+    'referer',
+  ]);
+
+  // 1. Seed headers declared by OpenAPI security requirements
+  for (const req of security ?? []) {
+    for (const schemeId of Object.keys(req)) {
+      if (schemeId === 'bearerAuth') {
+        headers['Authorization'] = resolveBaseHeaderTemplate('Authorization', 'Bearer ');
+      } else {
+        const scheme = securitySchemes[schemeId];
+        if (scheme?.type === 'apiKey' && scheme.in === 'header' && scheme.name) {
+          headers[scheme.name] = resolveBaseHeaderTemplate(scheme.name);
+        }
+      }
+    }
+  }
+
+  // 2. Also include any non-transport x-* / custom headers from positive (non-401/403) hits
+  const existingLower = new Set(Object.keys(headers).map((k) => k.toLowerCase()));
+  for (const hit of opHits) {
+    if (hit.status === 401 || hit.status === 403) continue;
+    for (const [hk, hv] of Object.entries(hit.headers ?? {})) {
+      const lower = hk.toLowerCase();
+      if (ignoredHeaders.has(lower) || existingLower.has(lower)) continue;
+      if (lower === 'authorization' || lower.startsWith('x-')) {
+        headers[hk] = resolveBaseHeaderTemplate(hk, String(hv ?? ''));
+        existingLower.add(lower);
+      }
+    }
+  }
+
+  // 3. Empty pathParams ready to fill
+  const pathParams: Record<string, string> = {};
+  for (const match of pathTemplate.matchAll(/\{([^}]+)\}/g)) {
+    if (match[1]) pathParams[match[1]] = '';
+  }
+
+  // 4. All known query params as optional/unchecked (disabledQuery)
+  const disabledQuery: Record<string, string> = {};
+  for (const param of parameters) {
+    if (param.in === 'query' && param.name) {
+      disabledQuery[param.name] = '';
+    }
+  }
+
+  return {
+    ...(Object.keys(headers).length ? { headers } : {}),
+    ...(Object.keys(pathParams).length ? { pathParams } : {}),
+    ...(Object.keys(disabledQuery).length ? { disabledQuery } : {}),
+  };
+}
+
 function toScenario(hit: RecordedHit): Scenario {
   return {
     name: scenarioDisplayName(hit),
@@ -795,6 +888,7 @@ function buildSpec(hits: RecordedHit[]): OpenApiSpec {
 
     const parameters = buildParameters(pathTemplate, opHits);
     if (parameters.length) operation.parameters = parameters;
+    operation['x-request'] = buildBaseRequest(pathTemplate, opHits, parameters, security, securitySchemes);
 
     const seenLabels = new Map<string, number>();
     for (let index = 0; index < opHits.length; index += 1) {

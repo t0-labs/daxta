@@ -2094,6 +2094,42 @@
       .dd-status.err {
         color: var(--err);
       }
+      .dd-status.live,
+      .ep-status.live,
+      .dd-item .st.live {
+        color: var(--accent, var(--ink));
+        letter-spacing: 0.04em;
+      }
+      .dd-item-blank {
+        border-bottom: 1px solid var(--hairline);
+        font-weight: 500;
+      }
+      .blank-res-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 220px;
+        padding: 32px 20px;
+        text-align: center;
+      }
+      .blank-res-title {
+        font: 600 13px/1.3 var(--sans);
+        color: var(--ink);
+      }
+      .blank-res-sub {
+        font: 400 12px/1.5 var(--sans);
+        color: var(--stone);
+        max-width: 340px;
+      }
+      .blank-res-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 4px;
+      }
       .dd-kind {
         color: var(--stone);
         font-size: 12px;
@@ -5725,6 +5761,36 @@
         }
         return out;
       };
+      const blankScenarioForOp = (item) => {
+        const xReq = item?.op && item.op["x-request"] && typeof item.op["x-request"] === "object"
+          ? item.op["x-request"]
+          : null;
+        const headers = xReq && xReq.headers && typeof xReq.headers === "object"
+          ? { ...xReq.headers }
+          : { ...(item?.scenarios?.[0]?.headers || {}) };
+        const pathParams = {};
+        if (xReq && xReq.pathParams && typeof xReq.pathParams === "object") {
+          for (const [k, v] of Object.entries(xReq.pathParams)) {
+            pathParams[k] = String(v ?? "");
+          }
+        }
+        for (const name of extractPathParamNames(item?.path || "")) {
+          if (!(name in pathParams)) pathParams[name] = "";
+        }
+        const query = xReq && xReq.query && typeof xReq.query === "object"
+          ? { ...xReq.query }
+          : {};
+        return {
+          status: 0,
+          pathParams,
+          query,
+          headers,
+          reqBody: xReq && "reqBody" in xReq ? xReq.reqBody : undefined,
+          resBody: undefined,
+          name: "",
+          isBlank: true,
+        };
+      };
       const baseBodyTextForScenario = (scenario) => {
         if (scenario.reqBody === undefined) return "";
         const interpolated = interpolate(scenario.reqBody, varMap());
@@ -5938,20 +6004,27 @@
 
       const groupedDropdown = (scenarios, selected) => {
         const { groups, order } = groupScenarios(scenarios);
-        const current = scenarios[selected];
+        const isBlank = selected < 0 || !scenarios.length;
+        const current = isBlank ? null : scenarios[selected];
         const q = exampleQuery.trim().toLowerCase();
         const kind = current ? displayGroup(current.group) : "";
         const ok = current ? statusOk(current.status) : false;
+        const showBlankRow =
+          !q ||
+          "live blank request no example empty".includes(q);
+        const blankRowHtml = showBlankRow
+          ? `<button type="button" class="dd-item dd-item-blank ${isBlank ? "on" : ""}" data-index="-1"><span class="st live">LIVE</span><span>No example · Blank live request</span></button>`
+          : "";
         return `<div class="dd ${exampleOpen ? "open" : ""}" id="scenario-dd">
           <button type="button" class="dd-toggle" id="scenario-toggle">
-            <span class="dd-kicker">Example</span>
-            <span class="dd-status ${ok ? "ok" : "err"}">${escapeHtml(String(current?.status ?? ""))}</span>
-            <span class="dd-kind">${escapeHtml(kind)}</span>
-            <span class="dd-toggle-label">${escapeHtml(current?.name || "Example")}</span>
+            <span class="dd-kicker">${isBlank ? "Mode" : "Example"}</span>
+            <span class="dd-status ${isBlank ? "live" : ok ? "ok" : "err"}">${isBlank ? "LIVE" : escapeHtml(String(current?.status ?? ""))}</span>
+            ${isBlank ? `<span class="dd-kind">${scenarios.length ? `${scenarios.length} examples` : "No examples"}</span>` : `<span class="dd-kind">${escapeHtml(kind)}</span>`}
+            <span class="dd-toggle-label">${escapeHtml(isBlank ? "Blank live request" : current?.name || "Example")}</span>
           </button>
           <div class="dd-menu">
             <input class="dd-search" id="example-search" placeholder="Search examples..." value="${escapeAttr(exampleQuery)}" autocomplete="off" spellcheck="false" />
-            <div class="dd-list">${order
+            <div class="dd-list">${blankRowHtml}${order
               .map((group) => {
                 const rows = groups[group].filter(({ scenario }) => {
                   if (!q) return true;
@@ -5983,7 +6056,7 @@
       };
 
       let currentId = null;
-      let scenarioIndex = 0;
+      let scenarioIndex = -1;
       let navQuery = "";
       let exampleQuery = "";
       let exampleOpen = false;
@@ -6556,14 +6629,13 @@
           if (epName) epName.textContent = "";
           return;
         }
-        if (scenarioIndex >= item.scenarios.length) scenarioIndex = 0;
-        const scenario = item.scenarios[scenarioIndex] || {
-          status: 0,
-          pathParams: {},
-          query: {},
-          headers: {},
-          name: "",
-        };
+        if (scenarioIndex >= item.scenarios.length) {
+          scenarioIndex = item.scenarios.length ? -1 : -1;
+        }
+        const isBlankMode = scenarioIndex < 0 || !item.scenarios.length;
+        const scenario = isBlankMode
+          ? blankScenarioForOp(item)
+          : item.scenarios[scenarioIndex];
         const fields = item.docs.fields || [];
         ensureRequiredHeaderGroup(item.op);
         const activeDraft = reqEditOpen
@@ -6697,13 +6769,42 @@
         );
         const epName = document.getElementById("ep-name");
         if (epName) {
-          const exampleLabel = scenario.name ? scenarioClause(scenario) : "";
-          epName.innerHTML = exampleLabel
-            ? `<span class="ep-status ${recordedOk ? "" : "err"}">${escapeHtml(String(scenario.status))}</span>` +
-              `<span class="ep-label" title="${escapeAttr(exampleLabel)}">${escapeHtml(exampleLabel)}</span>`
-            : `<span class="ep-label" title="${escapeAttr(item.title)}">${escapeHtml(item.title)}</span>`;
+          const exampleLabel = !isBlankMode && scenario.name ? scenarioClause(scenario) : "";
+          epName.innerHTML = isBlankMode
+            ? `<span class="ep-status live">LIVE</span>` +
+              `<span class="ep-label" title="${escapeAttr(item.title)}">${escapeHtml(item.title)}</span>`
+            : exampleLabel
+              ? `<span class="ep-status ${recordedOk ? "" : "err"}">${escapeHtml(String(scenario.status))}</span>` +
+                `<span class="ep-label" title="${escapeAttr(exampleLabel)}">${escapeHtml(exampleLabel)}</span>`
+              : `<span class="ep-label" title="${escapeAttr(item.title)}">${escapeHtml(item.title)}</span>`;
         }
         document.title = item.title + (title ? " · " + title : "");
+
+        const showBlankResPlaceholder = isBlankMode && !showingLive;
+        const responseCardHeadActions = showBlankResPlaceholder
+          ? ""
+          : `<div class="card-head-actions">
+                  <div class="res-meta">
+                    <span class="code ${displayOk ? "ok" : "err"}">${displayStatus || ""} ${escapeHtml(displayStatusText)}</span>
+                    ${ms != null ? `<span>${ms} ms</span>` : ""}
+                    ${bytes ? `<span>${byteLabel(bytes)}</span>` : ""}
+                  </div>
+                  <div class="mode-toggle">
+                    <button type="button" data-json="res" data-mode="pretty" class="${resPretty ? "on" : ""}">Pretty</button>
+                    <button type="button" data-json="res" data-mode="raw" class="${resPretty ? "" : "on"}">Raw</button>
+                  </div>
+                  <button class="btn sm icon" id="copy-res" type="button" title="Copy body" aria-label="Copy body" ${resCopyText ? "" : "disabled"}>${copyIcon}</button>
+                </div>`;
+        const responseCardBodyHtml = showBlankResPlaceholder
+          ? `<div class="blank-res-empty">
+                  <div class="blank-res-title">Ready to send a live request</div>
+                  <div class="blank-res-sub">Fill in headers, params, or body on the left and send, or inspect a recorded example.</div>
+                  <div class="blank-res-actions">
+                    <button type="button" class="btn primary" id="blank-send-btn">Send</button>
+                    ${item.scenarios.length ? `<button type="button" class="btn" id="blank-open-ex">Examples (${item.scenarios.length})</button>` : ""}
+                  </div>
+                </div>`
+          : `${metaBlock("Body", `<div class="json-pane" id="response-body">${resHtml}</div>`, "", { always: true })}${schemas.response}`;
 
         document.getElementById("main").innerHTML = `
           <div class="urlbar">
@@ -6741,32 +6842,33 @@
             <section class="card response-card" id="response-card">
               <div class="card-head">
                 <h2>Response</h2>
-                <div class="card-head-actions">
-                  <div class="res-meta">
-                    <span class="code ${displayOk ? "ok" : "err"}">${displayStatus || ""} ${escapeHtml(displayStatusText)}</span>
-                    ${ms != null ? `<span>${ms} ms</span>` : ""}
-                    ${bytes ? `<span>${byteLabel(bytes)}</span>` : ""}
-                  </div>
-                  <div class="mode-toggle">
-                    <button type="button" data-json="res" data-mode="pretty" class="${resPretty ? "on" : ""}">Pretty</button>
-                    <button type="button" data-json="res" data-mode="raw" class="${resPretty ? "" : "on"}">Raw</button>
-                  </div>
-                  <button class="btn sm icon" id="copy-res" type="button" title="Copy body" aria-label="Copy body" ${resCopyText ? "" : "disabled"}>${copyIcon}</button>
-                </div>
+                ${responseCardHeadActions}
               </div>
               <div class="card-body">
-                ${metaBlock("Body", `<div class="json-pane" id="response-body">${resHtml}</div>`, "", { always: true })}
-                ${schemas.response}
+                ${responseCardBodyHtml}
               </div>
             </section>
           </div>
         `;
 
+        const blankSendBtn = document.getElementById("blank-send-btn");
+        if (blankSendBtn) {
+          blankSendBtn.onclick = () => document.getElementById("send")?.click();
+        }
+        const blankOpenExBtn = document.getElementById("blank-open-ex");
+        if (blankOpenExBtn) {
+          blankOpenExBtn.onclick = () => {
+            scenarioIndex = 0;
+            reqEditOpen = false;
+            liveResult = null;
+            renderNav();
+            renderMain();
+          };
+        }
+
         const dock = document.getElementById("ex-dock");
         if (dock)
-          dock.innerHTML = item.scenarios.length
-            ? groupedDropdown(item.scenarios, scenarioIndex)
-            : "";
+          dock.innerHTML = groupedDropdown(item.scenarios, scenarioIndex);
 
         const scenarioToggle = document.getElementById("scenario-toggle");
         if (scenarioToggle) {
@@ -6799,6 +6901,7 @@
             button.onclick = (event) => {
               event.stopPropagation();
               scenarioIndex = Number(button.dataset.index);
+              reqEditOpen = scenarioIndex < 0;
               liveResult = null;
               exampleOpen = false;
               exampleQuery = "";
@@ -7036,7 +7139,8 @@
       const select = (id, nextScenarioIndex) => {
         currentId = id;
         scenarioIndex =
-          typeof nextScenarioIndex === "number" ? nextScenarioIndex : 0;
+          typeof nextScenarioIndex === "number" ? nextScenarioIndex : -1;
+        reqEditOpen = scenarioIndex < 0;
         liveResult = null;
         exampleOpen = false;
         exampleQuery = "";
@@ -7044,11 +7148,13 @@
         if (selected) {
           syncHeaderGroupForOp(selected.op);
           expandedExampleOps.add(id);
-          const scenario = (selected.scenarios || [])[scenarioIndex];
-          if (scenario)
-            expandedExampleGroups.add(
-              exampleGroupKey(id, scenario.group || "Other"),
-            );
+          if (scenarioIndex >= 0) {
+            const scenario = (selected.scenarios || [])[scenarioIndex];
+            if (scenario)
+              expandedExampleGroups.add(
+                exampleGroupKey(id, scenario.group || "Other"),
+              );
+          }
         }
         renderPrefixBar();
         renderNav();
