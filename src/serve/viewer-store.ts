@@ -8,14 +8,16 @@ export type ViewerStoreRow = { key: string; value: string };
 
 export type ViewerEnvConfig = {
   variables: ViewerStoreRow[];
-  headerGroups: Record<string, ViewerStoreRow[]>;
+  /** @deprecated Legacy optional field kept only for backwards compatibility with older viewer-store.json files. */
+  headerGroups?: Record<string, ViewerStoreRow[]>;
   /** Name of the variable holding the base URL — renameable, e.g. `ONBOARDING_SERVICE`. */
   baseUrlKey?: string;
 };
 
 export type ViewerEnvStore = {
   activeEnv: string;
-  activeGroup: string;
+  /** @deprecated Legacy optional field kept only for backwards compatibility. */
+  activeGroup?: string;
   envs: Record<string, ViewerEnvConfig>;
 };
 
@@ -39,31 +41,17 @@ export function normalizeViewerEnvStore(raw: unknown): ViewerEnvStore | null {
   for (const [name, env] of Object.entries(envsIn as Record<string, unknown>)) {
     if (!env || typeof env !== 'object') continue;
     const envObj = env as Record<string, unknown>;
-    const headerGroupsIn = envObj.headerGroups;
-    const headerGroups: Record<string, ViewerStoreRow[]> = {};
-    if (headerGroupsIn && typeof headerGroupsIn === 'object') {
-      for (const [group, rows] of Object.entries(headerGroupsIn as Record<string, unknown>)) {
-        headerGroups[group] = normalizeRows(rows);
-      }
-    }
-    if (!Object.keys(headerGroups).length) {
-      headerGroups.default = [{ key: 'content-type', value: 'application/json' }];
-    }
     const baseUrlKey = typeof envObj.baseUrlKey === 'string' ? envObj.baseUrlKey.trim() : '';
     envs[name] = {
       variables: normalizeRows(envObj.variables),
-      headerGroups,
       ...(baseUrlKey && baseUrlKey !== 'baseUrl' ? { baseUrlKey } : {}),
     };
   }
   if (!Object.keys(envs).length) return null;
 
   const activeEnv = typeof input.activeEnv === 'string' && envs[input.activeEnv] ? input.activeEnv : Object.keys(envs)[0];
-  const groups = Object.keys(envs[activeEnv].headerGroups);
-  const activeGroup =
-    typeof input.activeGroup === 'string' && groups.includes(input.activeGroup) ? input.activeGroup : groups[0] || 'default';
 
-  return { activeEnv, activeGroup, envs };
+  return { activeEnv, envs };
 }
 
 export function readViewerEnvStore(): ViewerEnvStore | null {
@@ -111,13 +99,12 @@ export function ensureViewerStoreSeeded(): string | null {
     }
     envs[name] = {
       variables,
-      headerGroups: { default: [{ key: 'content-type', value: 'application/json' }] },
       ...(baseUrlKey !== 'baseUrl' ? { baseUrlKey } : {}),
     };
   }
 
   const names = Object.keys(envs);
   if (!names.length) return null;
-  writeViewerEnvStore({ activeEnv: names.includes('local') ? 'local' : names[0], activeGroup: 'default', envs });
+  writeViewerEnvStore({ activeEnv: names.includes('local') ? 'local' : names[0], envs });
   return filePath;
 }

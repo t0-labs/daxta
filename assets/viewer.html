@@ -3887,16 +3887,7 @@
        * On operation select: switch to the required (possibly merged) group once.
        * User can still change the group from the top env panel afterward; Send follows that.
        */
-      const syncHeaderGroupForOp = (op) => {
-        const name = ensureRequiredHeaderGroup(op);
-        if (!name) return;
-        if (store.activeGroup === name) return;
-        store.activeGroup = name;
-        persistStore();
-        syncEnvTrigger();
-        if (document.getElementById("env-wrap")?.classList.contains("open"))
-          renderEnvPop();
-      };
+      const syncHeaderGroupForOp = () => {};
 
       const activeBaseUrlKey = () => baseUrlKeyOf(activeEnvConfig());
 
@@ -3908,16 +3899,14 @@
         ).replace(/\/$/, "");
       };
 
-      const envLabel = () => store.activeEnv + " · " + store.activeGroup;
+      const envLabel = () => store.activeEnv;
 
       const syncEnvTrigger = () => {
         const trigger = document.getElementById("env-trigger");
         if (!trigger) return;
         trigger.textContent = envLabel();
         const base = varMap()[activeBaseUrlKey()] || "";
-        trigger.title = base
-          ? store.activeEnv + " · " + base + " · " + store.activeGroup
-          : envLabel();
+        trigger.title = base ? store.activeEnv + " · " + base : envLabel();
       };
 
       const presetBaseUrl = (name) => {
@@ -4019,57 +4008,6 @@
               .join("")}
             <button type="button" class="btn env-add" id="add-var">Add variable</button>
           </div>
-          <div class="env-block">
-            <div class="env-label">Header group</div>
-            <div class="env-hint">Headers attached to Try-it requests. <code>{{VAR}}</code> reads from Variables above.</div>
-            <div class="env-group-bar">
-              ${(() => {
-                const activeHdrs = (
-                  (env.headerGroups && env.headerGroups[store.activeGroup]) ||
-                  []
-                )
-                  .map((r) => r.key)
-                  .filter((k) => k && k.toLowerCase() !== "content-type");
-                return `<div class="group-dd" id="group-dd">
-                  <button type="button" class="group-dd-trigger" id="group-dd-trigger" aria-haspopup="listbox" aria-expanded="false">
-                    <span class="group-dd-name">${escapeAttr(store.activeGroup)}</span>
-                    ${activeHdrs.length ? `<span class="group-dd-meta">${escapeAttr(activeHdrs.join(" · "))}</span>` : ""}
-                  </button>
-                  <div class="group-dd-menu" role="listbox">
-                    ${groups
-                      .map((group) => {
-                        const hdrs = (
-                          (env.headerGroups && env.headerGroups[group]) ||
-                          []
-                        )
-                          .map((r) => r.key)
-                          .filter(
-                            (k) => k && k.toLowerCase() !== "content-type",
-                          );
-                        return `<button type="button" class="group-dd-opt ${group === store.activeGroup ? "on" : ""}" data-group="${escapeAttr(group)}" role="option" aria-selected="${group === store.activeGroup ? "true" : "false"}">
-                          <span class="group-dd-opt-name">${escapeAttr(group)}</span>
-                          ${hdrs.length ? `<span class="group-dd-opt-hdrs">${escapeAttr(hdrs.join(" · "))}</span>` : `<span class="group-dd-opt-hdrs">default</span>`}
-                        </button>`;
-                      })
-                      .join("")}
-                  </div>
-                </div>`;
-              })()}
-              <button type="button" class="ghost-btn" id="add-group" title="Add header group">+</button>
-              <button type="button" class="ghost-btn" id="remove-group" title="Remove header group" ${canRemoveGroup ? "" : "disabled"}>×</button>
-            </div>
-            <div class="env-cols"><span>Header</span><span>Value</span><span></span></div>
-            ${groupRows
-              .map(
-                (row, index) => `<div class="env-kv" data-hdr="${index}">
-                  <input class="env-cell" data-field="key" spellcheck="false" value="${escapeAttr(row.key)}" />
-                  <input class="env-cell" data-field="value" spellcheck="false" value="${escapeAttr(row.value)}" />
-                  <button type="button" class="ghost-btn" data-remove-hdr="${index}">×</button>
-                </div>`,
-              )
-              .join("")}
-            <button type="button" class="btn env-add" id="add-hdr">Add header</button>
-          </div>
         `;
 
         syncEnvTrigger();
@@ -4170,54 +4108,6 @@
           if (names.length <= 1 || !store.envs[store.activeEnv]) return;
           delete store.envs[store.activeEnv];
           store.activeEnv = Object.keys(store.envs)[0];
-          const nextGroups = Object.keys(activeEnvConfig().headerGroups || {});
-          store.activeGroup = nextGroups.includes(store.activeGroup)
-            ? store.activeGroup
-            : nextGroups[0] || "default";
-          persistStore();
-          renderEnvPop();
-          renderMain();
-        };
-        const groupDd = document.getElementById("group-dd");
-        const groupTrigger = document.getElementById("group-dd-trigger");
-        if (groupDd && groupTrigger) {
-          groupTrigger.onclick = (event) => {
-            event.stopPropagation();
-            const open = groupDd.classList.toggle("open");
-            groupTrigger.setAttribute("aria-expanded", open ? "true" : "false");
-          };
-          groupDd.querySelectorAll("[data-group]").forEach((option) => {
-            option.onclick = (event) => {
-              event.stopPropagation();
-              store.activeGroup = option.dataset.group;
-              persistStore();
-              renderEnvPop();
-              renderMain();
-            };
-          });
-        }
-        document.getElementById("add-group").onclick = (event) => {
-          event.stopPropagation();
-          let name = "group";
-          let n = 1;
-          const groupsMap = activeEnvConfig().headerGroups;
-          while (groupsMap[name + n]) n += 1;
-          name = name + n;
-          groupsMap[name] = [
-            { key: "content-type", value: "application/json" },
-          ];
-          store.activeGroup = name;
-          persistStore();
-          renderEnvPop();
-          renderMain();
-        };
-        document.getElementById("remove-group").onclick = (event) => {
-          event.stopPropagation();
-          const groupsMap = activeEnvConfig().headerGroups;
-          const names = Object.keys(groupsMap || {});
-          if (names.length <= 1 || !groupsMap[store.activeGroup]) return;
-          delete groupsMap[store.activeGroup];
-          store.activeGroup = Object.keys(groupsMap)[0] || "default";
           persistStore();
           renderEnvPop();
           renderMain();
@@ -4270,47 +4160,6 @@
         document.getElementById("add-var").onclick = (event) => {
           event.stopPropagation();
           activeEnvConfig().variables.push({ key: "", value: "" });
-          persistStore();
-          renderEnvPop();
-        };
-        document
-          .getElementById("env-pop")
-          .querySelectorAll("[data-hdr]")
-          .forEach((row) => {
-            row.querySelectorAll("input").forEach((input) => {
-              input.oninput = () => {
-                const index = Number(row.dataset.hdr);
-                const field = input.dataset.field;
-                const rows =
-                  activeEnvConfig().headerGroups[store.activeGroup] || [];
-                if (!rows[index] || (field !== "key" && field !== "value"))
-                  return;
-                rows[index][field] = input.value;
-                persistStore();
-              };
-              input.onchange = () => renderMain();
-            });
-          });
-        document
-          .getElementById("env-pop")
-          .querySelectorAll("[data-remove-hdr]")
-          .forEach((button) => {
-            button.onclick = (event) => {
-              event.stopPropagation();
-              (activeEnvConfig().headerGroups[store.activeGroup] || []).splice(
-                Number(button.dataset.removeHdr),
-                1,
-              );
-              persistStore();
-              renderEnvPop();
-              renderMain();
-            };
-          });
-        document.getElementById("add-hdr").onclick = (event) => {
-          event.stopPropagation();
-          const groupsMap = activeEnvConfig().headerGroups;
-          groupsMap[store.activeGroup] = groupsMap[store.activeGroup] || [];
-          groupsMap[store.activeGroup].push({ key: "", value: "" });
           persistStore();
           renderEnvPop();
         };
@@ -5848,18 +5697,14 @@
       };
       const baseHeadersForScenario = (scenario) => {
         const vars = varMap();
-        const envHeaders = resolvedHeaders();
-        if (Object.keys(envHeaders).length) {
-          const out = {};
-          for (const [name, value] of Object.entries(envHeaders)) {
-            out[name] = String(interpolate(value, vars));
-          }
-          return out;
-        }
         const recorded = { ...(scenario.headers || {}) };
+        const configuredVars = (spec["x-viewer"] && spec["x-viewer"].headerVariables) || {};
         const out = {};
         for (const [name, value] of Object.entries(recorded)) {
-          out[name] = String(interpolate(value, vars));
+          const lower = name.toLowerCase();
+          const tmpl = configuredVars[lower] || configuredVars[name];
+          const sourceVal = tmpl || value;
+          out[name] = String(interpolate(sourceVal, vars));
         }
         return out;
       };
