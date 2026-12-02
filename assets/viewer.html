@@ -5780,6 +5780,18 @@
         const query = xReq && xReq.query && typeof xReq.query === "object"
           ? { ...xReq.query }
           : {};
+        if (xReq && xReq.disabledQuery && typeof xReq.disabledQuery === "object") {
+          for (const [k, v] of Object.entries(xReq.disabledQuery)) {
+            if (!(k in query)) query[k] = String(v ?? "");
+          }
+        }
+        if (Array.isArray(item?.op?.parameters)) {
+          for (const p of item.op.parameters) {
+            if (p && p.in === "query" && p.name && !(p.name in query)) {
+              query[p.name] = "";
+            }
+          }
+        }
         return {
           status: 0,
           pathParams,
@@ -5838,28 +5850,42 @@
         }
       };
 
-      const resolvedUrl = (item, scenario, scIdx = scenarioIndex) => {
+      const resolvedUrl = (item, scenario, scIdx = scenarioIndex, opts = {}) => {
+        const forDisplay = Boolean(opts && opts.forDisplay);
         const vars = varMap();
         const draft = item ? getScenarioDraft(item.id, scIdx) : null;
         let path = item.path;
         const paramMap = draft?.pathParams || basePathParamsForScenario(item, scenario);
         for (const [name, value] of Object.entries(paramMap)) {
-          const resolvedVal = String(interpolate(String(value ?? ""), vars));
-          path = path.replace("{" + name + "}", encodeURIComponent(resolvedVal));
+          const resolvedVal = String(interpolate(String(value ?? ""), vars)).trim();
+          path = path.replace(
+            "{" + name + "}",
+            resolvedVal ? encodeURIComponent(resolvedVal) : ":" + name,
+          );
         }
-        const searchParams = new URLSearchParams();
+        const queryPairs = [];
         if (draft && Array.isArray(draft.query)) {
           for (const row of draft.query) {
             const k = String(row?.key || "").trim();
             if (!k) continue;
-            searchParams.append(k, String(interpolate(String(row?.value ?? ""), vars)));
+            const v = String(interpolate(String(row?.value ?? ""), vars));
+            if (!forDisplay && !v.trim()) continue;
+            queryPairs.push([k, v]);
           }
         } else {
           for (const [k, v] of Object.entries(baseQueryForScenario(scenario))) {
-            searchParams.append(k, v);
+            const val = String(v ?? "");
+            if (!forDisplay && !val.trim()) continue;
+            queryPairs.push([k, val]);
           }
         }
-        const qs = searchParams.toString();
+        const qs = queryPairs
+          .map(([k, v]) =>
+            encodeURIComponent(k) +
+            "=" +
+            (v.trim() ? encodeURIComponent(v) : ""),
+          )
+          .join("&");
         return currentBaseUrl() + path + (qs ? "?" + qs : "");
       };
 
@@ -6808,7 +6834,7 @@
 
         document.getElementById("main").innerHTML = `
           <div class="urlbar">
-            <div class="url"><span class="method ${item.method}">${item.method}</span><span id="live-resolved-url">${escapeHtml(resolvedUrl(item, scenario, scenarioIndex))}</span></div>
+            <div class="url"><span class="method ${item.method}">${item.method}</span><span id="live-resolved-url">${escapeHtml(resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true }))}</span></div>
             <button class="btn" id="copy-curl" type="button">Copy cURL</button>
             <button class="btn primary" id="send" type="button">Send</button>
           </div>
@@ -6922,7 +6948,7 @@
 
         const syncDraftIndicators = () => {
           const urlSpan = document.getElementById("live-resolved-url");
-          if (urlSpan) urlSpan.textContent = resolvedUrl(item, scenario, scenarioIndex);
+          if (urlSpan) urlSpan.textContent = resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true });
           const modified = isDraftModified(item, scenario, scenarioIndex);
           const pill = document.getElementById("req-draft-pill");
           if (pill) pill.hidden = !modified;
