@@ -2786,56 +2786,204 @@
       @media (max-width: 960px) {
         html,
         body {
-          overflow: auto;
+          overflow-x: hidden;
+          overflow-y: auto;
           height: auto;
         }
-        .app {
-          grid-template-columns: 1fr;
+        .topnav {
+          background: var(--canvas);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+        .app,
+        .app.sidebar-collapsed {
+          grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto 1fr auto;
           height: auto;
-          min-height: calc(100vh - 44px);
+          min-height: calc(100vh - 44px - var(--bar-h));
         }
         .sidebar,
         .workbench,
         .foot-bar {
           grid-column: 1;
           grid-row: auto;
+          min-width: 0;
+          max-width: 100%;
         }
         .sidebar {
-          max-height: 40vh;
+          max-height: 44vh;
+          overflow-y: auto;
+          overflow-x: hidden;
+          border-bottom: 1px solid var(--hairline);
         }
         .app.sidebar-collapsed .sidebar {
           max-height: 0 !important;
           padding: 0 !important;
+          border-bottom: 0;
           opacity: 0;
           pointer-events: none;
         }
         .foot-bar {
           position: sticky;
           bottom: 0;
+          padding: 8px 12px;
         }
         .sidebar-resizer {
           display: none;
         }
         .pair,
         .schemas {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .workbench {
-          overflow: auto;
+          overflow: visible;
           height: auto;
+          padding: 12px 12px 16px;
         }
         .pair {
           flex: none;
           height: auto;
           overflow: visible;
         }
+        .card,
+        .card-body,
+        .ex-dock,
+        .dd,
+        .dd-toggle {
+          min-width: 0;
+          max-width: 100%;
+        }
+        .dd-toggle {
+          overflow: hidden;
+        }
+        .dd-toggle > span:last-child,
+        .dd-title {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
         .card {
           height: auto;
-          max-height: 70vh;
+          max-height: 75vh;
+        }
+        pre,
+        .code-pre {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        .wb-bar-left {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .wb-bar-right {
+          flex: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
         }
         .search-wrap {
           width: min(280px, 70vw);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .topnav {
+          position: sticky;
+          top: var(--bar-h);
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-rows: auto auto;
+          height: auto;
+          min-height: 44px;
+          padding: 6px 12px;
+          gap: 4px 8px;
+        }
+        .brand-wrap {
+          grid-column: 1;
+          grid-row: 1;
+          width: 100%;
+          min-width: 0;
+          overflow: hidden;
+        }
+        .brand {
+          max-width: 100%;
+        }
+        .nav-tools {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: end;
+          flex: none;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .ep-nav {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          justify-self: start;
+          width: 100%;
+          min-width: 0;
+        }
+        .ep-nav:has(.ep-name:empty) {
+          display: none;
+        }
+        .app,
+        .app.sidebar-collapsed {
+          margin-top: 0;
+          min-height: calc(100vh - 44px - var(--bar-h));
+        }
+        .urlbar {
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .url {
+          flex: 1 1 100%;
+          min-width: 0;
+          height: 34px;
+        }
+        .urlbar .btn {
+          flex: 1 1 0;
+          height: 34px;
+        }
+        .wb-card-bar {
+          flex-wrap: wrap;
+          padding: 4px 10px 6px;
+          gap: 4px 8px;
+        }
+        .wb-bar-left {
+          flex: 1 1 100%;
+          min-width: 0;
+          gap: 3px;
+        }
+        .wb-badge {
+          padding: 2px 5px;
+        }
+        .wb-tab {
+          padding: 0 5px;
+          gap: 4px;
+          font-size: 11.5px;
+          height: 36px;
+        }
+        .wb-bar-right {
+          flex: 1 1 100%;
+          justify-content: flex-end;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding-bottom: 2px;
+        }
+        .wb-kv-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 26px;
+        }
+        .wb-kv-row.path-row {
+          grid-template-columns: minmax(84px, 0.65fr) minmax(0, 1.35fr);
+        }
+        .card {
+          max-height: none;
+        }
+        .env-pop {
+          right: 0;
+          left: auto;
+          max-width: calc(100vw - 24px);
         }
       }
 
