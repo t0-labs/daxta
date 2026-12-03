@@ -15,39 +15,44 @@
     <style>
       :root {
         --canvas: #050505;
-        --sidebar: #090909;
-        --nav: #090909;
+        --sidebar: #080808;
+        --nav: rgba(5, 5, 5, 0.86);
         --paper: #050505;
-        --white: #101010;
-        --inset: #131313;
-        --hairline: #262626;
-        --line: #1c1c1c;
-        --smoke: #6a6a6a;
-        --stone: #8a8a8a;
-        --charcoal: #c8c8c8;
-        --obsidian: #f4f4f4;
-        --accent: #8fa35a;
-        --ok: #3dcc70;
-        --ok-bg: #16301f;
-        --get: #3dcc70;
-        --warn: #d4a017;
-        --err: #f07171;
-        --err-bg: #3a1818;
-        --m-get-bg: #122634;
-        --m-get-fg: #58b9f7;
-        --m-post-bg: #142c1e;
-        --m-post-fg: #3dcc70;
-        --m-put-bg: #2d220d;
-        --m-put-fg: #e5a922;
-        --m-patch-bg: #231938;
-        --m-patch-fg: #b497ff;
-        --m-del-bg: #361616;
-        --m-del-fg: #f07171;
+        --surface: #0b0b0b;
+        --white: #0e0e0e;
+        --inset: #141414;
+        --hairline: #222222;
+        --line: #1a1a1a;
+        --smoke: #6e6e6e;
+        --stone: #909090;
+        --charcoal: #d4d4d4;
+        --obsidian: #f5f5f5;
+        --accent: #10b981;
+        --ok: #10b981;
+        --ok-bg: rgba(16, 185, 129, 0.13);
+        --get: #10b981;
+        --warn: #f59e0b;
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --err: #ef4444;
+        --err-bg: rgba(239, 68, 68, 0.14);
+        --var-fg: #a78bfa;
+        --var-bg: rgba(139, 92, 246, 0.14);
+        --dot-grid: rgba(255, 255, 255, 0.045);
+        --m-get-bg: rgba(56, 189, 248, 0.12);
+        --m-get-fg: #38bdf8;
+        --m-post-bg: rgba(16, 185, 129, 0.12);
+        --m-post-fg: #10b981;
+        --m-put-bg: rgba(245, 158, 11, 0.13);
+        --m-put-fg: #f59e0b;
+        --m-patch-bg: rgba(129, 140, 248, 0.13);
+        --m-patch-fg: #818cf8;
+        --m-del-bg: rgba(239, 68, 68, 0.13);
+        --m-del-fg: #f87171;
         --sans: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
         --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
         --radius: 2px;
-        --ring: 0 0 0 1px #262626;
-        --ghost: none;
+        --ring: 0 0 0 1px #222222;
+        --ghost: 0 0 0 1px #222222;
         --bar-h: 0px;
       }
       body.has-lastrun-bar {
@@ -131,36 +136,41 @@
       }
       html[data-theme="light"] {
         --canvas: #fafafa;
-        --sidebar: #fafafa;
-        --nav: #ffffff;
+        --sidebar: #f7f7f8;
+        --nav: rgba(250, 250, 250, 0.88);
         --paper: #fafafa;
+        --surface: #ffffff;
         --white: #ffffff;
-        --inset: #f5f5f5;
-        --hairline: #e6e6e6;
-        --line: #e6e6e6;
-        --smoke: #888888;
-        --stone: #666666;
-        --charcoal: #333333;
-        --obsidian: #111111;
-        --accent: #6f7d3c;
-        --ok: #15803d;
-        --ok-bg: #e8f8ee;
-        --get: #16a34a;
-        --warn: #b45309;
-        --err: #b42318;
-        --err-bg: #fbeaea;
-        --m-get-bg: #eaf5fe;
-        --m-get-fg: #0369a1;
-        --m-post-bg: #e8f8ee;
-        --m-post-fg: #15803d;
-        --m-put-bg: #fef6e0;
+        --inset: #f4f4f5;
+        --hairline: #e4e4e7;
+        --line: #ececef;
+        --smoke: #8a8a93;
+        --stone: #63636e;
+        --charcoal: #2e2e34;
+        --obsidian: #09090b;
+        --accent: #059669;
+        --ok: #059669;
+        --ok-bg: rgba(16, 185, 129, 0.1);
+        --get: #059669;
+        --warn: #d97706;
+        --warn-bg: rgba(245, 158, 11, 0.11);
+        --err: #dc2626;
+        --err-bg: rgba(239, 68, 68, 0.1);
+        --var-fg: #6d28d9;
+        --var-bg: rgba(109, 40, 217, 0.08);
+        --dot-grid: rgba(0, 0, 0, 0.045);
+        --m-get-bg: rgba(2, 132, 199, 0.09);
+        --m-get-fg: #0284c7;
+        --m-post-bg: rgba(5, 150, 105, 0.09);
+        --m-post-fg: #059669;
+        --m-put-bg: rgba(217, 119, 6, 0.1);
         --m-put-fg: #b45309;
-        --m-patch-bg: #f3eeff;
-        --m-patch-fg: #6d28d9;
-        --m-del-bg: #fbeaea;
-        --m-del-fg: #b42318;
-        --ring: 0 0 0 1px #e6e6e6;
-        --ghost: 0 0 0 1px #e6e6e6;
+        --m-patch-bg: rgba(99, 102, 241, 0.1);
+        --m-patch-fg: #4f46e5;
+        --m-del-bg: rgba(220, 38, 38, 0.09);
+        --m-del-fg: #dc2626;
+        --ring: 0 0 0 1px #e4e4e7;
+        --ghost: 0 0 0 1px #e4e4e7;
       }
       * {
         box-sizing: border-box;
@@ -2838,6 +2848,266 @@
       }
       html:not([data-theme="light"]) .btn.primary:hover {
         color: #0a0a0a;
+      }
+      /* DAxTA Orchestrator 1:1 Workbench Skin (2px Swiss-Grid + Zero-Gate Tabs) */
+      header.top {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      main.main {
+        background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+        background-size: 18px 18px;
+      }
+      .wb-card-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--hairline);
+        background: var(--surface, var(--white));
+        flex: none;
+      }
+      .wb-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .wb-bar-left::-webkit-scrollbar {
+        display: none;
+      }
+      .wb-badge {
+        font: 700 10px/1 var(--mono);
+        letter-spacing: 0.06em;
+        padding: 3px 6px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        color: var(--obsidian);
+        background: var(--inset);
+        flex: none;
+      }
+      .wb-bar-sep {
+        width: 1px;
+        height: 16px;
+        background: var(--hairline);
+        margin: 0 2px;
+        flex: none;
+      }
+      .wb-tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 40px;
+        padding: 0 8px;
+        border: 0;
+        background: transparent;
+        color: var(--stone);
+        font: 500 12px/1 var(--sans);
+        cursor: pointer;
+        white-space: nowrap;
+        flex: none;
+      }
+      .wb-tab:hover {
+        color: var(--obsidian);
+      }
+      .wb-tab.on {
+        color: var(--obsidian);
+        font-weight: 600;
+      }
+      .wb-tab.on::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--obsidian);
+      }
+      .wb-tab-cnt {
+        font: 600 10px/1 var(--mono);
+        padding: 2px 5px;
+        border-radius: var(--radius);
+        background: var(--inset);
+        border: 1px solid var(--hairline);
+        color: var(--stone);
+      }
+      .wb-tab.on .wb-tab-cnt {
+        color: var(--obsidian);
+      }
+      .wb-section-lbl {
+        font: 600 10px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--smoke);
+        margin: 4px 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .wb-kv-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .wb-kv-row {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 26px;
+        gap: 6px;
+        align-items: center;
+      }
+      .wb-kv-row.path-row {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      }
+      .wb-kv-input {
+        width: 100%;
+        height: 32px;
+        padding: 0 9px;
+        border-radius: var(--radius);
+        border: 1px solid var(--hairline);
+        background: var(--inset);
+        color: var(--obsidian);
+        font: 400 12px/1 var(--mono);
+        min-width: 0;
+      }
+      .wb-kv-input:focus {
+        border-color: var(--obsidian);
+        background: var(--white);
+      }
+      .wb-kv-input[readonly] {
+        color: var(--stone);
+        background: transparent;
+      }
+      .wb-kv-input.has-var {
+        color: var(--var-fg);
+        font-weight: 500;
+      }
+      .wb-kv-row.ghost .wb-kv-input {
+        border-style: dashed;
+        background: transparent;
+      }
+      .wb-kv-row.ghost .wb-kv-input:focus {
+        border-style: solid;
+        background: var(--white);
+      }
+      .wb-kv-del {
+        width: 26px;
+        height: 32px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--smoke);
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wb-kv-del:hover {
+        color: var(--err);
+        background: var(--err-bg);
+      }
+      .wb-mode-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .wb-mode-pills {
+        display: inline-flex;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--inset);
+      }
+      .wb-mode-pill {
+        height: 26px;
+        padding: 0 10px;
+        border: 0;
+        background: transparent;
+        color: var(--stone);
+        font: 500 11px/1 var(--mono);
+        cursor: pointer;
+      }
+      .wb-mode-pill.on {
+        background: var(--obsidian);
+        color: var(--white);
+      }
+      .wb-json-wrap {
+        position: relative;
+        min-height: 240px;
+        border: 1px solid var(--hairline);
+        border-radius: var(--radius);
+        background: var(--inset);
+        overflow: hidden;
+      }
+      .wb-json-wrap:focus-within {
+        border-color: var(--obsidian);
+      }
+      .wb-json-pre,
+      .wb-json-ta {
+        margin: 0;
+        padding: 12px;
+        font: 400 12px/1.6 var(--mono);
+        tab-size: 2;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+      }
+      .wb-json-pre {
+        pointer-events: none;
+        min-height: 240px;
+        color: var(--charcoal);
+      }
+      .wb-json-ta {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        resize: none;
+        background: transparent;
+        color: transparent;
+        caret-color: var(--obsidian);
+        outline: none;
+      }
+      .wb-json-ta::selection {
+        background: rgba(139, 92, 246, 0.28);
+      }
+      .wb-json-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
+        font: 400 11px/1 var(--mono);
+        color: var(--smoke);
+      }
+      .wb-url-var {
+        color: var(--var-fg);
+        background: var(--var-bg);
+        padding: 1px 4px;
+        border-radius: var(--radius);
+        font-weight: 500;
+      }
+      .wb-url-param {
+        color: var(--m-patch-fg);
+        font-weight: 600;
+      }
+      .vtok {
+        color: var(--var-fg);
+        background: var(--var-bg);
+        border-radius: 2px;
+        padding: 0 2px;
       }
     </style>
   </head>
@@ -5828,7 +6098,13 @@
         const draft = getScenarioDraft(item.id, scIdx);
         if (!draft) return false;
         const base = baseSnapshotForScenario(item, scenario);
-        return JSON.stringify(draft) !== JSON.stringify(base);
+        const comparable = {
+          headers: draft.headers,
+          pathParams: draft.pathParams,
+          query: draft.query,
+          bodyText: draft.bodyText,
+        };
+        return JSON.stringify(comparable) !== JSON.stringify(base);
       };
       const pruneUnchangedDraft = (item, scenario, scIdx = scenarioIndex) => {
         if (!isDraftModified(item, scenario, scIdx)) {
@@ -6083,10 +6359,32 @@
 
       let currentId = null;
       let scenarioIndex = -1;
+      let reqTab = "headers";
+      let resTab = "body";
       let navQuery = "";
       let exampleQuery = "";
       let exampleOpen = false;
       let jsonMode = { req: "pretty", res: "pretty" };
+
+      const hasVarToken = (val) => /\{\{[^}]+\}\}/.test(String(val || ""));
+
+      const highlightJsonText = (rawText) => {
+        const text = String(rawText ?? "");
+        if (!text) return "";
+        return escapeHtml(text)
+          .replace(/&quot;([^&"]+)&quot;(\s*:)/g, '<span class="k">"$1"</span>$2')
+          .replace(/:\s*&quot;([^&"]*)&quot;/g, ': <span class="s">"$1"</span>')
+          .replace(/:\s*(-?\d+(?:\.\d+)?)/g, ': <span class="n">$1</span>')
+          .replace(/:\s*(true|false|null)\b/g, ': <span class="p">$1</span>')
+          .replace(/(\{\{[^}]+\}\})/g, '<span class="vtok">$1</span>');
+      };
+
+      const formatUrlDisplayHtml = (urlStr) => {
+        const escaped = escapeHtml(String(urlStr || ""));
+        return escaped
+          .replace(/(\{\{[^}]+\}\})/g, '<span class="wb-url-var">$1</span>')
+          .replace(/(^|\/)(:[A-Za-z0-9_]+)/g, '$1<span class="wb-url-param">$2</span>');
+      };
       const treePathSegments = (item) =>
         item.treeSegments || item.path.split("/").filter(Boolean);
       const apiVersions = [
@@ -6664,11 +6962,8 @@
           : item.scenarios[scenarioIndex];
         const fields = item.docs.fields || [];
         ensureRequiredHeaderGroup(item.op);
-        const activeDraft = reqEditOpen
-          ? ensureDraftInitialized(item, scenario, scenarioIndex)
-          : getScenarioDraft(item.id, scenarioIndex);
+        const activeDraft = ensureDraftInitialized(item, scenario, scenarioIndex);
         const hasDraft = isDraftModified(item, scenario, scenarioIndex);
-        const displayHeaders = requestHeadersForScenario(scenario, item.id, scenarioIndex);
         const currentEffectiveBody = effectiveRequestBody(scenario, item.id, scenarioIndex);
         const recordedOk = scenario.status >= 200 && scenario.status < 300;
         const statusText =
@@ -6696,7 +6991,6 @@
           ? displayBody === undefined || displayBody === ""
           : emptyResponse;
         const resCopyText = displayEmpty ? null : copyBodyText(displayBody);
-        const reqPretty = jsonMode.req !== "raw";
         const resPretty = jsonMode.res !== "raw";
         const recordedBytes = displayEmpty
           ? 0
@@ -6712,76 +7006,107 @@
         const ms = showingLive && liveResult.ms != null ? liveResult.ms : null;
 
         const pathParamNames = extractPathParamNames(item.path);
-        const effectivePathParams = activeDraft?.pathParams || basePathParamsForScenario(item, scenario);
-        const effectiveQueryEntries = activeDraft?.query
-          ? activeDraft.query.filter((r) => String(r?.key || "").trim())
-          : Object.entries(baseQueryForScenario(scenario)).map(([key, value]) => ({ key, value }));
+        const effectivePathParams = activeDraft.pathParams || basePathParamsForScenario(item, scenario);
+        const headerRows = Array.isArray(activeDraft.headers) ? activeDraft.headers : [];
+        const queryRows = Array.isArray(activeDraft.query) ? activeDraft.query : [];
+        const activeHeaderCount = headerRows.filter((r) => String(r?.key || "").trim()).length;
+        const activeQueryCount = queryRows.filter((r) => String(r?.key || "").trim()).length;
+        const paramsCount = pathParamNames.length + activeQueryCount;
+        const requestFieldsCount = fields.filter(
+          (f) => f.in === "body" || f.in === "path" || f.in === "query" || f.in === "header",
+        ).length;
+        const responseFieldsCount = displayEmpty ? 0 : schemaFromValue(displayBody).length;
 
-        const headersHtml = reqEditOpen
-          ? `<div class="draft-kv-list" id="draft-headers-list">${(activeDraft.headers || [])
+        const headersTabHtml = `
+          <div class="wb-section-lbl">
+            <span>Headers</span>
+            <span>${requiredAuthHint(item.op) || ""}</span>
+          </div>
+          <div class="wb-kv-list" id="draft-headers-list">
+            ${headerRows
               .map(
-                (row, idx) => `<div class="draft-kv-row" data-draft-header="${idx}">
-                  <input class="draft-input" data-field="key" placeholder="header-name" spellcheck="false" value="${escapeAttr(row.key)}" />
-                  <input class="draft-input" data-field="value" placeholder="value or {{var}}" spellcheck="false" value="${escapeAttr(row.value)}" />
-                  <button type="button" class="draft-del-btn" data-remove-header="${idx}" title="Remove header">×</button>
+                (row, idx) => `<div class="wb-kv-row" data-draft-header="${idx}">
+                  <input class="wb-kv-input" data-field="key" placeholder="Header" spellcheck="false" value="${escapeAttr(row.key)}" />
+                  <input class="wb-kv-input ${hasVarToken(row.value) ? "has-var" : ""}" data-field="value" placeholder="value or {{var}}" spellcheck="false" value="${escapeAttr(row.value)}" />
+                  <button type="button" class="wb-kv-del" data-remove-header="${idx}" title="Remove header">×</button>
                 </div>`,
               )
-              .join("")}</div>
-            <button type="button" class="draft-add-btn" id="draft-add-header">+ Add header</button>`
-          : Object.keys(displayHeaders).length
-            ? Object.entries(displayHeaders)
-                .map(([name, value]) => kv(name, value))
-                .join("")
-            : `<div class="meta-empty">No headers in this header group</div>`;
+              .join("")}
+            <div class="wb-kv-row ghost" data-ghost-header="1">
+              <input class="wb-kv-input" data-ghost-field="key" placeholder="+ Add header (e.g. Authorization)" spellcheck="false" value="" />
+              <input class="wb-kv-input" data-ghost-field="value" placeholder="value or {{var}}" spellcheck="false" value="" />
+              <span></span>
+            </div>
+          </div>`;
 
-        const pathParamsHtml = reqEditOpen
-          ? pathParamNames.length
-            ? `<div class="draft-kv-list" id="draft-path-list">${pathParamNames
-                .map(
-                  (name) => `<div class="draft-kv-row path-row" data-draft-path="${escapeAttr(name)}">
-                    <input class="draft-input" readonly tabindex="-1" value="${escapeAttr(name)}" />
-                    <input class="draft-input" data-path-name="${escapeAttr(name)}" placeholder="value" spellcheck="false" value="${escapeAttr(effectivePathParams[name] ?? "")}" />
-                  </div>`,
-                )
-                .join("")}</div>`
-            : ""
-          : Object.entries(effectivePathParams)
-              .map(([name, value]) => kv(name, value))
-              .join("");
-
-        const queryHtml = reqEditOpen
-          ? `<div class="draft-kv-list" id="draft-query-list">${(activeDraft.query || [])
+        const paramsTabHtml = `
+          ${
+            pathParamNames.length
+              ? `<div class="wb-section-lbl"><span>Path Parameters</span></div>
+                 <div class="wb-kv-list" id="draft-path-list">${pathParamNames
+                   .map(
+                     (name) => `<div class="wb-kv-row path-row" data-draft-path="${escapeAttr(name)}">
+                       <input class="wb-kv-input" readonly tabindex="-1" value=":${escapeAttr(name)}" />
+                       <input class="wb-kv-input ${hasVarToken(effectivePathParams[name]) ? "has-var" : ""}" data-path-name="${escapeAttr(name)}" placeholder="value or {{var}}" spellcheck="false" value="${escapeAttr(effectivePathParams[name] ?? "")}" />
+                     </div>`,
+                   )
+                   .join("")}</div>`
+              : ""
+          }
+          <div class="wb-section-lbl"><span>Query Parameters</span></div>
+          <div class="wb-kv-list" id="draft-query-list">
+            ${queryRows
               .map(
-                (row, idx) => `<div class="draft-kv-row" data-draft-query="${idx}">
-                  <input class="draft-input" data-field="key" placeholder="param" spellcheck="false" value="${escapeAttr(row.key)}" />
-                  <input class="draft-input" data-field="value" placeholder="value" spellcheck="false" value="${escapeAttr(row.value)}" />
-                  <button type="button" class="draft-del-btn" data-remove-query="${idx}" title="Remove query param">×</button>
+                (row, idx) => `<div class="wb-kv-row" data-draft-query="${idx}">
+                  <input class="wb-kv-input" data-field="key" placeholder="param" spellcheck="false" value="${escapeAttr(row.key)}" />
+                  <input class="wb-kv-input ${hasVarToken(row.value) ? "has-var" : ""}" data-field="value" placeholder="value or {{var}}" spellcheck="false" value="${escapeAttr(row.value)}" />
+                  <button type="button" class="wb-kv-del" data-remove-query="${idx}" title="Remove query param">×</button>
                 </div>`,
               )
-              .join("")}</div>
-            <button type="button" class="draft-add-btn" id="draft-add-query">+ Add query param</button>`
-          : effectiveQueryEntries
-              .map((entry) => kv(entry.key, entry.value))
-              .join("");
+              .join("")}
+            <div class="wb-kv-row ghost" data-ghost-query="1">
+              <input class="wb-kv-input" data-ghost-field="key" placeholder="+ Add query param" spellcheck="false" value="" />
+              <input class="wb-kv-input" data-ghost-field="value" placeholder="value or {{var}}" spellcheck="false" value="" />
+              <span></span>
+            </div>
+          </div>`;
 
-        const draftBodyParsed = reqEditOpen ? parseDraftBody(activeDraft.bodyText) : null;
-        const bodyHtml = reqEditOpen
-          ? `<div class="draft-body-wrap">
-              <textarea class="draft-body-input" id="draft-body-input" spellcheck="false" placeholder='{"key": "value"}'>${escapeHtml(activeDraft.bodyText ?? "")}</textarea>
-              <div class="draft-body-foot">
-                <span class="draft-json-state ${draftBodyParsed.empty ? "" : draftBodyParsed.valid ? "ok" : "warn"}" id="draft-json-state">${
-                  draftBodyParsed.empty
-                    ? "Empty body"
-                    : draftBodyParsed.valid
-                      ? "Valid JSON · tab-only override"
-                      : "Raw text (invalid JSON)"
-                }</span>
-                <span>⌘/Ctrl + Enter to Send</span>
-              </div>
-            </div>`
-          : currentEffectiveBody !== undefined
-            ? jsonBlock(currentEffectiveBody, reqPretty)
-            : `<div class="meta-empty">No JSON body</div>`;
+        const bodyTextStr = String(activeDraft.bodyText ?? "");
+        const draftBodyParsed = parseDraftBody(bodyTextStr);
+        const bodyMode = bodyTextStr.trim().length > 0 || activeDraft._bodyMode === "json" ? "json" : "none";
+        const bodyTabHtml = `
+          <div class="wb-mode-bar">
+            <div class="wb-mode-pills">
+              <button type="button" class="wb-mode-pill ${bodyMode === "none" ? "on" : ""}" data-body-mode="none">None</button>
+              <button type="button" class="wb-mode-pill ${bodyMode === "json" ? "on" : ""}" data-body-mode="json">JSON</button>
+            </div>
+            ${bodyMode === "json" ? `<button type="button" class="draft-action" id="format-req-body" title="Format JSON body">Format JSON</button>` : ""}
+          </div>
+          ${
+            bodyMode === "none"
+              ? `<div class="blank-res-empty" style="min-height:160px;">
+                  <div class="blank-res-title">No request body</div>
+                  <div class="blank-res-sub">Switch to JSON mode to compose or edit a JSON payload.</div>
+                  <div class="blank-res-actions">
+                    <button type="button" class="btn sm" data-body-mode="json">Add JSON Body</button>
+                  </div>
+                </div>`
+              : `<div class="wb-json-wrap">
+                  <pre class="wb-json-pre" id="draft-body-pre" aria-hidden="true">${highlightJsonText(bodyTextStr) || " "}</pre>
+                  <textarea class="wb-json-ta" id="draft-body-input" spellcheck="false" placeholder='{"key": "value"}'>${escapeHtml(bodyTextStr)}</textarea>
+                </div>
+                <div class="wb-json-foot">
+                  <span class="draft-json-state ${draftBodyParsed.empty ? "" : draftBodyParsed.valid ? "ok" : "warn"}" id="draft-json-state">${
+                    draftBodyParsed.empty
+                      ? "Empty JSON body"
+                      : draftBodyParsed.valid
+                        ? "Valid JSON"
+                        : "Raw text (invalid JSON)"
+                  }</span>
+                  <span>⌘/Ctrl + Enter to Send</span>
+                </div>`
+          }`;
+
         const resHtml =
           showingLive && liveResult.error
             ? `<div class="live-err">${String(liveResult.error).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>`
@@ -6793,6 +7118,16 @@
           fields,
           displayEmpty ? undefined : displayBody,
         );
+
+        const activeReqContent =
+          reqTab === "params"
+            ? paramsTabHtml
+            : reqTab === "headers"
+              ? headersTabHtml
+              : reqTab === "schema"
+                ? schemas.request
+                : bodyTabHtml;
+
         const epName = document.getElementById("ep-name");
         if (epName) {
           const exampleLabel = !isBlankMode && scenario.name ? scenarioClause(scenario) : "";
@@ -6824,50 +7159,51 @@
         const responseCardBodyHtml = showBlankResPlaceholder
           ? `<div class="blank-res-empty">
                   <div class="blank-res-title">Ready to send a live request</div>
-                  <div class="blank-res-sub">Fill in headers, params, or body on the left and send, or inspect a recorded example.</div>
+                  <div class="blank-res-sub">Edit params, headers, or JSON body on the left and send, or inspect a recorded example.</div>
                   <div class="blank-res-actions">
                     <button type="button" class="btn primary" id="blank-send-btn">Send</button>
                     ${item.scenarios.length ? `<button type="button" class="btn" id="blank-open-ex">Examples (${item.scenarios.length})</button>` : ""}
                   </div>
                 </div>`
-          : `${metaBlock("Body", `<div class="json-pane" id="response-body">${resHtml}</div>`, "", { always: true })}${schemas.response}`;
+          : resTab === "schema"
+            ? schemas.response
+            : `<div class="json-pane" id="response-body">${resHtml}</div>`;
 
         document.getElementById("main").innerHTML = `
           <div class="urlbar">
-            <div class="url"><span class="method ${item.method}">${item.method}</span><span id="live-resolved-url">${escapeHtml(resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true }))}</span></div>
+            <div class="url"><span class="method ${item.method}">${item.method}</span><span id="live-resolved-url">${formatUrlDisplayHtml(resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true }))}</span></div>
             <button class="btn" id="copy-curl" type="button">Copy cURL</button>
             <button class="btn primary" id="send" type="button">Send</button>
           </div>
           <div class="pair">
             <section class="card" id="request-card">
-              <div class="card-head">
-                <h2>Request <span class="draft-pill" id="req-draft-pill" title="Stored only in this browser tab; resets when tab closes" ${hasDraft ? "" : "hidden"}>Modified · tab only</span></h2>
+              <div class="wb-card-bar">
+                <div class="wb-bar-left">
+                  <span class="wb-badge">REQ</span>
+                  <span class="wb-bar-sep"></span>
+                  <button type="button" class="wb-tab ${reqTab === "params" ? "on" : ""}" data-req-tab="params">Params${paramsCount ? `<span class="wb-tab-cnt">${paramsCount}</span>` : ""}</button>
+                  <button type="button" class="wb-tab ${reqTab === "headers" ? "on" : ""}" data-req-tab="headers">Headers${activeHeaderCount ? `<span class="wb-tab-cnt">${activeHeaderCount}</span>` : ""}</button>
+                  <button type="button" class="wb-tab ${reqTab === "body" ? "on" : ""}" data-req-tab="body">Body${bodyMode === "json" ? `<span class="wb-tab-cnt">JSON</span>` : ""}</button>
+                  <button type="button" class="wb-tab ${reqTab === "schema" ? "on" : ""}" data-req-tab="schema">Schema${requestFieldsCount ? `<span class="wb-tab-cnt">${requestFieldsCount}</span>` : ""}</button>
+                </div>
                 <div class="card-head-actions">
-                  <button type="button" class="draft-action reset" id="reset-req-draft" title="Discard temporary changes for this example" ${hasDraft ? "" : "hidden"}>Reset</button>
-                  ${reqEditOpen ? `<button type="button" class="draft-action" id="format-req-body" title="Format JSON body">Format</button>` : ""}
-                  <button type="button" class="draft-action ${reqEditOpen ? "on" : ""}" id="toggle-req-edit" title="Temporarily edit headers, params, and body (not saved to server)">${reqEditOpen ? "Done" : "Edit"}</button>
-                  ${
-                    !reqEditOpen
-                      ? `<div class="mode-toggle">
-                          <button type="button" data-json="req" data-mode="pretty" class="${reqPretty ? "on" : ""}">Pretty</button>
-                          <button type="button" data-json="req" data-mode="raw" class="${reqPretty ? "" : "on"}">Raw</button>
-                        </div>`
-                      : ""
-                  }
+                  <span class="draft-pill" id="req-draft-pill" title="Stored only in this browser tab; resets when tab closes" ${hasDraft ? "" : "hidden"}>Modified</span>
+                  <button type="button" class="draft-action reset" id="reset-req-draft" title="Discard temporary changes" ${hasDraft ? "" : "hidden"}>Reset</button>
                   <button class="btn sm icon" id="copy-req" type="button" title="Copy body" aria-label="Copy body" ${reqCopyText ? "" : "disabled"}>${copyIcon}</button>
                 </div>
               </div>
               <div class="card-body">
-                ${metaBlock("Headers", headersHtml, requiredAuthHint(item.op), { always: true })}
-                ${metaBlock("Path", pathParamsHtml, "", { always: reqEditOpen && pathParamNames.length > 0 })}
-                ${metaBlock("Query", queryHtml, "", { always: reqEditOpen })}
-                ${metaBlock("Body", `<div class="json-pane" id="request-body-pane">${bodyHtml}</div>`, "", { always: true })}
-                ${schemas.request}
+                ${activeReqContent}
               </div>
             </section>
             <section class="card response-card" id="response-card">
-              <div class="card-head">
-                <h2>Response</h2>
+              <div class="wb-card-bar">
+                <div class="wb-bar-left">
+                  <span class="wb-badge">RES</span>
+                  <span class="wb-bar-sep"></span>
+                  <button type="button" class="wb-tab ${resTab === "body" ? "on" : ""}" data-res-tab="body">Body</button>
+                  ${!showBlankResPlaceholder ? `<button type="button" class="wb-tab ${resTab === "schema" ? "on" : ""}" data-res-tab="schema">Schema${responseFieldsCount ? `<span class="wb-tab-cnt">${responseFieldsCount}</span>` : ""}</button>` : ""}
+                </div>
                 ${responseCardHeadActions}
               </div>
               <div class="card-body">
@@ -6948,7 +7284,7 @@
 
         const syncDraftIndicators = () => {
           const urlSpan = document.getElementById("live-resolved-url");
-          if (urlSpan) urlSpan.textContent = resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true });
+          if (urlSpan) urlSpan.innerHTML = formatUrlDisplayHtml(resolvedUrl(item, scenario, scenarioIndex, { forDisplay: true }));
           const modified = isDraftModified(item, scenario, scenarioIndex);
           const pill = document.getElementById("req-draft-pill");
           if (pill) pill.hidden = !modified;
@@ -6961,154 +7297,187 @@
           }
         };
 
-        const toggleEditBtn = document.getElementById("toggle-req-edit");
-        if (toggleEditBtn) {
-          toggleEditBtn.onclick = () => {
-            reqEditOpen = !reqEditOpen;
-            if (reqEditOpen) ensureDraftInitialized(item, scenario, scenarioIndex);
-            else pruneUnchangedDraft(item, scenario, scenarioIndex);
+        document.querySelectorAll("[data-req-tab]").forEach((btn) => {
+          btn.onclick = () => {
+            reqTab = btn.dataset.reqTab;
             renderMain();
           };
-        }
+        });
+        document.querySelectorAll("[data-res-tab]").forEach((btn) => {
+          btn.onclick = () => {
+            resTab = btn.dataset.resTab;
+            renderMain();
+          };
+        });
 
         const resetDraftBtn = document.getElementById("reset-req-draft");
         if (resetDraftBtn) {
           resetDraftBtn.onclick = () => {
             clearScenarioDraft(item.id, scenarioIndex);
-            reqEditOpen = false;
             renderMain();
           };
         }
 
+        const draft = activeDraft;
+
+        document.querySelectorAll("[data-body-mode]").forEach((btn) => {
+          btn.onclick = () => {
+            const nextMode = btn.dataset.bodyMode;
+            if (nextMode === "none") {
+              draft.bodyText = "";
+              draft._bodyMode = "none";
+            } else {
+              draft._bodyMode = "json";
+              if (!String(draft.bodyText || "").trim()) draft.bodyText = "{\n  \n}";
+            }
+            saveSessionDrafts();
+            renderMain();
+            if (nextMode === "json") document.getElementById("draft-body-input")?.focus();
+          };
+        });
+
         const formatBodyBtn = document.getElementById("format-req-body");
         if (formatBodyBtn) {
           formatBodyBtn.onclick = () => {
-            const draft = ensureDraftInitialized(item, scenario, scenarioIndex);
             const parsed = parseDraftBody(draft.bodyText);
             if (parsed.valid && !parsed.empty) {
               draft.bodyText = JSON.stringify(parsed.value, null, 2);
               saveSessionDrafts();
               const ta = document.getElementById("draft-body-input");
+              const pre = document.getElementById("draft-body-pre");
               if (ta) ta.value = draft.bodyText;
+              if (pre) pre.innerHTML = highlightJsonText(draft.bodyText) || " ";
             }
           };
         }
 
-        if (!reqEditOpen) {
-          const bodyPane = document.getElementById("request-body-pane");
-          if (bodyPane) {
-            bodyPane.ondblclick = () => {
-              reqEditOpen = true;
-              ensureDraftInitialized(item, scenario, scenarioIndex);
-              renderMain();
-              document.getElementById("draft-body-input")?.focus();
-            };
-          }
-        } else {
-          const draft = ensureDraftInitialized(item, scenario, scenarioIndex);
-
-          document.querySelectorAll("[data-draft-header]").forEach((rowEl) => {
-            const idx = Number(rowEl.dataset.draftHeader);
-            rowEl.querySelectorAll("input[data-field]").forEach((inp) => {
-              inp.oninput = () => {
-                if (!draft.headers[idx]) return;
-                draft.headers[idx][inp.dataset.field] = inp.value;
-                saveSessionDrafts();
-                syncDraftIndicators();
-              };
-            });
-          });
-          document.querySelectorAll("[data-remove-header]").forEach((btn) => {
-            btn.onclick = () => {
-              draft.headers.splice(Number(btn.dataset.removeHeader), 1);
-              saveSessionDrafts();
-              renderMain();
-            };
-          });
-          const addHeaderBtn = document.getElementById("draft-add-header");
-          if (addHeaderBtn) {
-            addHeaderBtn.onclick = () => {
-              draft.headers.push({ key: "", value: "" });
-              saveSessionDrafts();
-              renderMain();
-              const rows = document.querySelectorAll("[data-draft-header] input[data-field='key']");
-              rows[rows.length - 1]?.focus();
-            };
-          }
-
-          document.querySelectorAll("[data-path-name]").forEach((inp) => {
+        document.querySelectorAll("[data-draft-header]").forEach((rowEl) => {
+          const idx = Number(rowEl.dataset.draftHeader);
+          rowEl.querySelectorAll("input[data-field]").forEach((inp) => {
             inp.oninput = () => {
-              draft.pathParams[inp.dataset.pathName] = inp.value;
+              if (!draft.headers[idx]) return;
+              draft.headers[idx][inp.dataset.field] = inp.value;
+              if (inp.dataset.field === "value") {
+                inp.classList.toggle("has-var", hasVarToken(inp.value));
+              }
               saveSessionDrafts();
               syncDraftIndicators();
             };
           });
-
-          document.querySelectorAll("[data-draft-query]").forEach((rowEl) => {
-            const idx = Number(rowEl.dataset.draftQuery);
-            rowEl.querySelectorAll("input[data-field]").forEach((inp) => {
-              inp.oninput = () => {
-                if (!draft.query[idx]) return;
-                draft.query[idx][inp.dataset.field] = inp.value;
-                saveSessionDrafts();
-                syncDraftIndicators();
-              };
+        });
+        document.querySelectorAll("[data-ghost-header] input[data-ghost-field]").forEach((inp) => {
+          inp.oninput = () => {
+            if (!inp.value) return;
+            const field = inp.dataset.ghostField;
+            const newIdx = draft.headers.length;
+            draft.headers.push({
+              key: field === "key" ? inp.value : "",
+              value: field === "value" ? inp.value : "",
             });
-          });
-          document.querySelectorAll("[data-remove-query]").forEach((btn) => {
-            btn.onclick = () => {
-              draft.query.splice(Number(btn.dataset.removeQuery), 1);
-              saveSessionDrafts();
-              renderMain();
-            };
-          });
-          const addQueryBtn = document.getElementById("draft-add-query");
-          if (addQueryBtn) {
-            addQueryBtn.onclick = () => {
-              draft.query.push({ key: "", value: "" });
-              saveSessionDrafts();
-              renderMain();
-              const rows = document.querySelectorAll("[data-draft-query] input[data-field='key']");
-              rows[rows.length - 1]?.focus();
-            };
-          }
+            saveSessionDrafts();
+            renderMain();
+            const target = document.querySelector(`[data-draft-header="${newIdx}"] input[data-field="${field}"]`);
+            if (target) {
+              target.focus();
+              target.setSelectionRange(target.value.length, target.value.length);
+            }
+          };
+        });
+        document.querySelectorAll("[data-remove-header]").forEach((btn) => {
+          btn.onclick = () => {
+            draft.headers.splice(Number(btn.dataset.removeHeader), 1);
+            saveSessionDrafts();
+            renderMain();
+          };
+        });
 
-          const bodyInput = document.getElementById("draft-body-input");
-          if (bodyInput) {
-            bodyInput.oninput = () => {
-              draft.bodyText = bodyInput.value;
+        document.querySelectorAll("[data-path-name]").forEach((inp) => {
+          inp.oninput = () => {
+            draft.pathParams[inp.dataset.pathName] = inp.value;
+            inp.classList.toggle("has-var", hasVarToken(inp.value));
+            saveSessionDrafts();
+            syncDraftIndicators();
+          };
+        });
+
+        document.querySelectorAll("[data-draft-query]").forEach((rowEl) => {
+          const idx = Number(rowEl.dataset.draftQuery);
+          rowEl.querySelectorAll("input[data-field]").forEach((inp) => {
+            inp.oninput = () => {
+              if (!draft.query[idx]) return;
+              draft.query[idx][inp.dataset.field] = inp.value;
+              if (inp.dataset.field === "value") {
+                inp.classList.toggle("has-var", hasVarToken(inp.value));
+              }
               saveSessionDrafts();
               syncDraftIndicators();
-              const st = document.getElementById("draft-json-state");
-              if (st) {
-                const parsed = parseDraftBody(draft.bodyText);
-                st.className = "draft-json-state " + (parsed.empty ? "" : parsed.valid ? "ok" : "warn");
-                st.textContent = parsed.empty
-                  ? "Empty body"
-                  : parsed.valid
-                    ? "Valid JSON · tab-only override"
-                    : "Raw text (invalid JSON)";
-              }
             };
-            bodyInput.onkeydown = (event) => {
-              if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-                event.preventDefault();
-                document.getElementById("send")?.click();
-                return;
-              }
-              if (event.key === "Tab") {
-                event.preventDefault();
-                const start = bodyInput.selectionStart;
-                const end = bodyInput.selectionEnd;
-                bodyInput.value =
-                  bodyInput.value.slice(0, start) +
-                  "  " +
-                  bodyInput.value.slice(end);
-                bodyInput.selectionStart = bodyInput.selectionEnd = start + 2;
-                bodyInput.dispatchEvent(new Event("input"));
-              }
-            };
-          }
+          });
+        });
+        document.querySelectorAll("[data-ghost-query] input[data-ghost-field]").forEach((inp) => {
+          inp.oninput = () => {
+            if (!inp.value) return;
+            const field = inp.dataset.ghostField;
+            const newIdx = draft.query.length;
+            draft.query.push({
+              key: field === "key" ? inp.value : "",
+              value: field === "value" ? inp.value : "",
+            });
+            saveSessionDrafts();
+            renderMain();
+            const target = document.querySelector(`[data-draft-query="${newIdx}"] input[data-field="${field}"]`);
+            if (target) {
+              target.focus();
+              target.setSelectionRange(target.value.length, target.value.length);
+            }
+          };
+        });
+        document.querySelectorAll("[data-remove-query]").forEach((btn) => {
+          btn.onclick = () => {
+            draft.query.splice(Number(btn.dataset.removeQuery), 1);
+            saveSessionDrafts();
+            renderMain();
+          };
+        });
+
+        const bodyInput = document.getElementById("draft-body-input");
+        if (bodyInput) {
+          bodyInput.oninput = () => {
+            draft.bodyText = bodyInput.value;
+            draft._bodyMode = "json";
+            saveSessionDrafts();
+            syncDraftIndicators();
+            const pre = document.getElementById("draft-body-pre");
+            if (pre) pre.innerHTML = highlightJsonText(bodyInput.value) || " ";
+            const st = document.getElementById("draft-json-state");
+            if (st) {
+              const parsed = parseDraftBody(draft.bodyText);
+              st.className = "draft-json-state " + (parsed.empty ? "" : parsed.valid ? "ok" : "warn");
+              st.textContent = parsed.empty
+                ? "Empty JSON body"
+                : parsed.valid
+                  ? "Valid JSON"
+                  : "Raw text (invalid JSON)";
+            }
+          };
+          bodyInput.onkeydown = (event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+              event.preventDefault();
+              document.getElementById("send")?.click();
+              return;
+            }
+            if (event.key === "Tab") {
+              event.preventDefault();
+              const start = bodyInput.selectionStart;
+              const end = bodyInput.selectionEnd;
+              bodyInput.value =
+                bodyInput.value.slice(0, start) +
+                "  " +
+                bodyInput.value.slice(end);
+              bodyInput.selectionStart = bodyInput.selectionEnd = start + 2;
+              bodyInput.dispatchEvent(new Event("input"));
+            }
+          };
         }
 
         document.getElementById("copy-curl").onclick = (event) =>
@@ -7172,6 +7541,12 @@
         exampleQuery = "";
         const selected = ops.find((entry) => entry.id === id);
         if (selected) {
+          const isBodyMethod = ["post", "put", "patch"].includes((selected.method || "").toLowerCase());
+          const hasPathOrQuery =
+            extractPathParamNames(selected.path).length > 0 ||
+            Object.keys(selected.op?.["x-request"]?.disabledQuery || {}).length > 0;
+          reqTab = isBodyMethod ? "body" : hasPathOrQuery ? "params" : "headers";
+          resTab = "body";
           syncHeaderGroupForOp(selected.op);
           expandedExampleOps.add(id);
           if (scenarioIndex >= 0) {
