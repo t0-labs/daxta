@@ -14,16 +14,10 @@ function printDocsReady(hits: number, operations: number): void {
     const bold = (s: string) => `\x1b[1m${s}\x1b[0m`;
 
     console.log('');
-    console.log(`  ${bold('API docs ready')}`);
-    console.log(`  ${dim('│')} ${green('✔')} ${cyan(url)} ${dim(`(${hits} hits · ${operations} ops)`)}`);
-    console.log(`  ${dim('│')} ${dim('served when NODE_ENV is dev/test/staging')}`);
-    console.log('');
-    console.log(`  ${bold('Next')}`);
-    console.log(`  ${cyan('$')} ${bold('pnpm start:dev')}`);
-    console.log(`    ${dim(`open ${url}`)}`);
+    console.log(`  ${green('✔')} ${bold('API')} ${cyan(url)} ${bold('ready')} ${dim(`(${hits} hits · ${operations} ops)`)}`);
     console.log('');
   } catch {
-    console.log(`\nDAxTA: API docs ready (${hits} hits · ${operations} ops)\n`);
+    console.log(`\nAPI /docs ready (${hits} hits · ${operations} ops)\n`);
   }
 }
 
