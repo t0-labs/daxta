@@ -46,4 +46,39 @@ jobs:
             echo "@t0.labs/daxta@${RELEASE_VERSION} is already published; skipping duplicate publish."
             exit 0
           fi
-          npm publish
+
+          # Sigstore Rekor tlog flakes (TLOG_CREATE_ENTRY_ERROR 409/500) are transient.
+          # npm's internal retry reuses the same signature; a fresh process mints a new key.
+          ATTEMPTS=3
+          DELAY=15
+          LOG="$(mktemp)"
+          trap 'rm -f "$LOG"' EXIT
+          for attempt in $(seq 1 "$ATTEMPTS"); do
+            echo "Publishing @t0.labs/daxta@${RELEASE_VERSION} (attempt ${attempt}/${ATTEMPTS})"
+            set +e
+            npm publish 2>&1 | tee "$LOG"
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            # Earlier attempt may have landed even if the client saw a tlog error.
+            if npm view "@t0.labs/daxta@${RELEASE_VERSION}" version >/dev/null 2>&1; then
+              echo "Version already on npm after attempt ${attempt} — treating as success."
+              exit 0
+            fi
+            code="$(sed -n 's/^npm error code \(.*\)$/\1/p' "$LOG" | head -1)"
+            case "$code" in
+              TLOG_CREATE_ENTRY_ERROR|ETIMEDOUT|ECONNRESET|EAI_AGAIN|ERR_SOCKET_TIMEOUT)
+                if [ "$attempt" -lt "$ATTEMPTS" ]; then
+                  wait_for=$((DELAY * attempt))
+                  echo "${code} is transient — retrying in ${wait_for}s with a fresh signing key"
+                  sleep "$wait_for"
+                  continue
+                fi
+                ;;
+            esac
+            echo "Publish failed with ${code:-unknown} (exit ${status})"
+            exit "$status"
+          done
+          exit 1
