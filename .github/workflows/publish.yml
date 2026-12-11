@@ -77,6 +77,12 @@ jobs:
               exit 0
             fi
             code="$(sed -n 's/^npm error code \(.*\)$/\1/p' "$LOG" | head -1)"
+            # Registry write can succeed while provenance tlog still fails; the next
+            # attempt then sees EPUBLISHCONFLICT for an already-published version.
+            if [ "$code" = "EPUBLISHCONFLICT" ] && [ "$attempt" -gt 1 ]; then
+              echo "EPUBLISHCONFLICT after prior attempt — version is on npm; treating as success."
+              exit 0
+            fi
             case "$code" in
               TLOG_CREATE_ENTRY_ERROR|ETIMEDOUT|ECONNRESET|EAI_AGAIN|ERR_SOCKET_TIMEOUT)
                 if [ "$attempt" -lt "$ATTEMPTS" ]; then
