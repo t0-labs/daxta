@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.35
+
+- `daxta install` / `daxta migrate` now guard Nest builds: exclude `daxta.config.*` from `tsconfig.build.json` and set `rootDir: "./src"` when missing, so `nest build` keeps emitting `dist/main.js` instead of `dist/src/main.js`
+
 ## 1.2.0
 
 - Added `daxta export` (Postman Collection v2.1 + Environment, OpenAPI JSON) and `daxta generate --postman` / `--ui`

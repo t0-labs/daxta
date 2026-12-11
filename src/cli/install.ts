@@ -9,6 +9,7 @@ import {
   upsertTestWiringInConfig,
 } from './discover-test';
 import { injectJestHooks, resolveJestConfigPath, unwrapDaxtaTestScript } from './jest-hooks';
+import { ensureNestTsconfigIgnoresDaxta } from './nest-tsconfig';
 import { runTreeWizard } from './tree';
 import { runTitleCheck } from './titles';
 import { askLine, box, c, nextSteps, phase, readlineAsk, sleep, splash, step } from './ui';
@@ -269,6 +270,20 @@ export async function installDaxta(options: InstallOptions = {}): Promise<void> 
     () => {
       const { created, rel } = writeConfig(cwd, dryRun, serviceName);
       return created ? `created ${rel} (${serviceName})` : `exists · ${rel}`;
+    },
+    { paceMs, n: 2, of },
+  );
+
+  await step(
+    'Guard Nest build (tsconfig)',
+    () => {
+      const notes = ensureNestTsconfigIgnoresDaxta(cwd, dryRun);
+      const isNest =
+        existsSync(path.join(cwd, 'nest-cli.json')) ||
+        existsSync(path.join(cwd, 'tsconfig.build.json'));
+      if (!isNest) return 'skipped · not Nest';
+      if (!notes.length) return 'already guarded · dist/main.js';
+      return { summary: `${notes.length} change(s)`, details: notes };
     },
     { paceMs, n: 2, of },
   );

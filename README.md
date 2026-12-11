@@ -201,7 +201,7 @@ or:
 npx @t0.labs/daxta install
 ```
 
-The installer wires `apiDocs(app)` into your NestJS entrypoint, hooks DAxTA into Jest, and writes `daxta.config.ts`.
+The installer wires `apiDocs(app)` into your NestJS entrypoint, hooks DAxTA into Jest, writes `daxta.config.ts`, and guards Nest `tsconfig.build.json` so root-level config does not shift the build output from `dist/main.js` to `dist/src/main.js`.
 
 Then run your existing integration tests:
 

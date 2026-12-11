@@ -4,6 +4,7 @@ import * as path from 'path';
 import { findMainCandidates, injectApiDocs } from './inject-main';
 import { isDaxtaWrappedScript } from './discover-test';
 import { injectJestHooks, resolveJestConfigPath, unwrapDaxtaTestScript } from './jest-hooks';
+import { ensureNestTsconfigIgnoresDaxta } from './nest-tsconfig';
 import { c } from './ui';
 
 type PackageJson = {
@@ -216,6 +217,7 @@ export function migrateProject(cwd = process.cwd(), options: { force?: boolean }
   configText = readFileSync(configPath, 'utf8');
   notes.push(...migrateConfigDefaults(configPath, configText));
   notes.push(...migrateMainApiDocs(cwd));
+  notes.push(...ensureNestTsconfigIgnoresDaxta(cwd, false));
 
   upsertConfigField(configPath, 'daxtaVersion', toVersion);
   if (fromVersion && fromVersion !== toVersion) notes.push(`daxtaVersion ${fromVersion} → ${toVersion}`);
