@@ -42,7 +42,14 @@ jobs:
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if npm view "@t0.labs/daxta@${RELEASE_VERSION}" version >/dev/null 2>&1; then
+          set -euo pipefail
+          if [ -z "${RELEASE_VERSION}" ]; then
+            echo "RELEASE_VERSION is empty — refusing to publish"
+            exit 1
+          fi
+
+          published="$(npm view "@t0.labs/daxta@${RELEASE_VERSION}" version 2>/dev/null || true)"
+          if [ "$published" = "$RELEASE_VERSION" ]; then
             echo "@t0.labs/daxta@${RELEASE_VERSION} is already published; skipping duplicate publish."
             exit 0
           fi
@@ -56,14 +63,16 @@ jobs:
           for attempt in $(seq 1 "$ATTEMPTS"); do
             echo "Publishing @t0.labs/daxta@${RELEASE_VERSION} (attempt ${attempt}/${ATTEMPTS})"
             set +e
-            npm publish 2>&1 | tee "$LOG"
-            status=${PIPESTATUS[0]}
+            npm publish --access public >"$LOG" 2>&1
+            status=$?
             set -e
+            cat "$LOG"
             if [ "$status" -eq 0 ]; then
               exit 0
             fi
             # Earlier attempt may have landed even if the client saw a tlog error.
-            if npm view "@t0.labs/daxta@${RELEASE_VERSION}" version >/dev/null 2>&1; then
+            landed="$(npm view "@t0.labs/daxta@${RELEASE_VERSION}" version 2>/dev/null || true)"
+            if [ "$landed" = "$RELEASE_VERSION" ]; then
               echo "Version already on npm after attempt ${attempt} — treating as success."
               exit 0
             fi
